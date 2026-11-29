@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { signout } from "@/app/actions/auth";
 import { signOut } from "next-auth/react";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -13,9 +12,8 @@ export default function SignOutButton() {
       queryClient.clear();
       await signOut({
         redirect: false,
-        callbackUrl: "/signin",
       });
-      await signout();
+      window.location.href = "/signin";
     } catch (error) {
       console.error("Error signing out:", error);
     }
