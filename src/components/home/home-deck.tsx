@@ -111,27 +111,6 @@ const DECK_CARDS: SampleDeckCard[] = [
   },
 ];
 
-const PLAYFUL_HIGHLIGHTS = [
-  {
-    title: "Your grid, your rules",
-    body: "Go 3x3 for a quick round or 5x5 for the full board. Drop text or photos into any square.",
-    accentBar: "from-pink-500 to-orange-400",
-    tilt: -0.6,
-  },
-  {
-    title: "Make it look good",
-    body: "Blend mesh gradients, throw on a background photo, and pick how your stamps look.",
-    accentBar: "from-violet-500 to-sky-400",
-    tilt: 0.4,
-  },
-  {
-    title: "Drop it in the chat",
-    body: "Hit publish for a shareable link. Stamp squares as you go and everyone watches it update live.",
-    accentBar: "from-teal-400 to-emerald-400",
-    tilt: -0.4,
-  },
-];
-
 export default function HomeDeck({ onCreateBingo, latestBingos }: HomeDeckProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [markedByCard, setMarkedByCard] = useState<Record<string, number[]>>(() =>
@@ -170,119 +149,109 @@ export default function HomeDeck({ onCreateBingo, latestBingos }: HomeDeckProps)
     }));
   };
 
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 pt-6 pb-24">
-      {/* Hero with Bigger Interactive Fanned Deck */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center py-6 lg:py-12">
+    <div className="w-full max-w-6xl mx-auto px-6 pt-8 pb-24">
+      {/* Hero with Interactive Fanned Deck */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center py-8 lg:py-12">
         <div className="lg:col-span-5 space-y-6">
           <motion.h1
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-foreground leading-[1.06]"
+            transition={{ duration: 0.36, ease: EASE_OUT }}
+            className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.03em] text-foreground leading-[1.06]"
           >
-            Turn any night into a bingo card.
+            Turn any night into a bingo card
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.08 }}
+            transition={{ duration: 0.36, delay: 0.05, ease: EASE_OUT }}
             className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-md"
           >
-            Build a board in a minute, mess with the colors and stamps, and send the link to your group chat.
+            Build a board in a minute, dial in the colors and stamps, and send the link to your group chat.
           </motion.p>
 
-          {/* Tactile Playful Buttons */}
+          {/* Primary & Secondary Actions (Keeping Pink-to-Orange Brand Gradient) */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.14 }}
-            className="flex flex-wrap items-center gap-3.5 pt-1"
+            transition={{ duration: 0.36, delay: 0.1, ease: EASE_OUT }}
+            className="flex flex-wrap items-center gap-3 pt-2"
           >
-            <motion.button
+            <button
               type="button"
               onClick={onCreateBingo}
-              whileHover={{ y: -2 }}
-              whileTap={{ y: 2 }}
-              transition={{ type: "spring", stiffness: 500, damping: 24 }}
-              className="group relative inline-flex items-center justify-center gap-2.5 h-12 px-6 rounded-xl font-semibold text-base text-white bg-gradient-to-r from-pink-500 via-rose-500 to-orange-400 shadow-[0_4px_0_0_rgba(190,24,93,0.75)] hover:shadow-[0_6px_0_0_rgba(190,24,93,0.75)] active:shadow-[0_1px_0_0_rgba(190,24,93,0.75)] transition-shadow"
+              className="group inline-flex items-center justify-center gap-2 h-12 px-5 rounded-[10px] font-medium text-sm text-white bg-gradient-to-r from-pink-500 via-rose-500 to-orange-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[filter,transform] duration-150"
             >
               <span>Make a card</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </motion.button>
+              <ArrowRight className="h-4 w-4 stroke-[1.5] transition-transform duration-150 group-hover:translate-x-0.5" />
+            </button>
 
-            <motion.a
+            <a
               href="#recent-boards"
-              whileHover={{ y: -2 }}
-              whileTap={{ y: 1 }}
-              transition={{ type: "spring", stiffness: 500, damping: 24 }}
-              className="inline-flex items-center justify-center h-12 px-5 rounded-xl font-medium text-sm text-foreground border border-border bg-card/80 backdrop-blur-sm shadow-[0_3px_0_0_hsl(var(--border))] hover:bg-muted/60 transition-colors"
+              className="inline-flex items-center justify-center h-12 px-5 rounded-[10px] font-medium text-sm text-foreground border border-border bg-card hover:bg-muted active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-[background-color,transform] duration-150"
             >
               See what people made
-            </motion.a>
+            </a>
           </motion.div>
 
-          {/* Playful Deck Switcher Bar */}
-          <div className="pt-5 flex items-center justify-between gap-4 max-w-sm">
+          {/* Deck Controls */}
+          <div className="pt-6 flex items-center justify-between gap-4 max-w-sm">
             <div className="min-w-0">
               <div className="text-xs text-muted-foreground">Try clicking the board</div>
-              <div className="text-sm font-semibold text-foreground truncate mt-0.5">
+              <div className="text-sm font-medium text-foreground truncate mt-1">
                 {activeCard.title}
                 {activeWinningCells.size > 0 && (
-                  <span className="ml-2 text-pink-500 dark:text-pink-400 font-semibold">Bingo!</span>
+                  <span className="ml-2 text-pink-500 dark:text-pink-400 font-medium">Bingo</span>
                 )}
               </div>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <motion.button
+              <button
                 type="button"
-                whileHover={{ y: -1 }}
-                whileTap={{ y: 1 }}
                 onClick={resetActiveCard}
                 aria-label="Reset current sample card"
-                className="h-10 w-10 rounded-xl border border-border bg-card/80 hover:bg-muted shadow-[0_3px_0_0_hsl(var(--border))] flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                className="h-9 w-9 rounded-lg border border-border bg-card hover:bg-muted active:scale-[0.97] flex items-center justify-center text-muted-foreground hover:text-foreground transition-[background-color,color,transform] duration-150"
               >
-                <RotateCcw className="h-4 w-4" />
-              </motion.button>
+                <RotateCcw className="h-4 w-4 stroke-[1.5]" />
+              </button>
 
-              <motion.button
+              <button
                 type="button"
-                whileHover={{ y: -1 }}
-                whileTap={{ y: 1 }}
                 onClick={() => cycleCard(-1)}
                 aria-label="Previous sample card"
-                className="h-10 w-10 rounded-xl border border-border bg-card/80 hover:bg-muted shadow-[0_3px_0_0_hsl(var(--border))] flex items-center justify-center text-foreground transition-colors"
+                className="h-9 w-9 rounded-lg border border-border bg-card hover:bg-muted active:scale-[0.97] flex items-center justify-center text-foreground transition-[background-color,transform] duration-150"
               >
-                <ChevronLeft className="h-4 w-4" />
-              </motion.button>
+                <ChevronLeft className="h-4 w-4 stroke-[1.5]" />
+              </button>
 
-              <motion.button
+              <button
                 type="button"
-                whileHover={{ y: -1 }}
-                whileTap={{ y: 1 }}
                 onClick={() => cycleCard(1)}
                 aria-label="Next sample card"
-                className="h-10 px-3.5 rounded-xl border border-border bg-card/80 hover:bg-muted shadow-[0_3px_0_0_hsl(var(--border))] flex items-center gap-1.5 text-xs font-semibold text-foreground transition-colors"
+                className="h-9 px-3 rounded-lg border border-border bg-card hover:bg-muted active:scale-[0.97] flex items-center gap-1.5 text-xs font-medium text-foreground transition-[background-color,transform] duration-150"
               >
                 <span>Next</span>
-                <ChevronRight className="h-4 w-4" />
-              </motion.button>
+                <ChevronRight className="h-4 w-4 stroke-[1.5]" />
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Bigger Interactive Fanned Card Stack */}
+        {/* Interactive Fanned Card Stack (The Bright Focal Moment) */}
         <div className="lg:col-span-7 flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-[490px] h-[460px] sm:h-[520px] mx-6 sm:mx-8 lg:mx-0">
+          <div className="relative w-full max-w-[480px] h-[464px] sm:h-[512px] mx-6 sm:mx-8 lg:mx-0">
             {DECK_CARDS.map((card, idx) => {
               const offset = (idx - activeIndex + DECK_CARDS.length) % DECK_CARDS.length;
               const isFront = offset === 0;
               const marked = markedByCard[card.id] ?? [];
 
               const rotate = offset === 0 ? -1 : offset === 1 ? 6 : -7;
-              const translateX = offset === 0 ? 0 : offset === 1 ? 34 : -28;
+              const translateX = offset === 0 ? 0 : offset === 1 ? 32 : -28;
               const translateY = offset === 0 ? 0 : offset === 1 ? 16 : 24;
               const scale = offset === 0 ? 1 : offset === 1 ? 0.94 : 0.9;
               const zIndex = DECK_CARDS.length - offset;
@@ -297,13 +266,13 @@ export default function HomeDeck({ onCreateBingo, latestBingos }: HomeDeckProps)
                     scale,
                     opacity: isFront ? 1 : 0.78,
                   }}
-                  whileHover={isFront ? undefined : { scale: scale + 0.02, opacity: 0.92 }}
-                  transition={{ type: "spring", stiffness: 280, damping: 24 }}
+                  whileHover={isFront ? undefined : { opacity: 0.92 }}
+                  transition={{ duration: 0.34, ease: EASE_OUT }}
                   style={{ zIndex }}
                   onClick={() => {
                     if (!isFront) setActiveIndex(idx);
                   }}
-                  className={`absolute inset-0 rounded-2xl border border-white/20 p-5 sm:p-6 shadow-2xl shadow-black/25 flex flex-col justify-between ${
+                  className={`absolute inset-0 rounded-2xl border border-white/15 p-5 sm:p-6 shadow-2xl shadow-black/25 flex flex-col justify-between ${
                     isFront ? "cursor-default" : "cursor-pointer"
                   }`}
                 >
@@ -312,62 +281,61 @@ export default function HomeDeck({ onCreateBingo, latestBingos }: HomeDeckProps)
                   {/* Card Header */}
                   <div className="flex items-start justify-between text-white">
                     <div>
-                      <div className="text-lg sm:text-xl font-bold tracking-tight">{card.title}</div>
-                      <div className="text-xs text-white/70 mt-0.5">{card.tag}</div>
+                      <div className="text-lg sm:text-xl font-medium tracking-[-0.01em]">{card.title}</div>
+                      <div className="text-xs text-white/75 mt-1">{card.tag}</div>
                     </div>
-                    <div className="text-xs font-mono text-white/80 bg-black/30 border border-white/15 rounded-lg px-2.5 py-1">
-                      {marked.length} / 9
+                    <div className="text-xs font-mono tabular-nums text-white/85 bg-black/35 border border-white/15 rounded-md px-2 py-1">
+                      {marked.length}/9
                     </div>
                   </div>
 
                   {/* 3x3 Playable Grid */}
-                  <div className="grid grid-cols-3 gap-2.5 sm:gap-3 my-4 flex-1">
+                  <div className="grid grid-cols-3 gap-3 my-4 flex-1">
                     {card.cells.map((cell, cellIdx) => {
                       const isMarked = marked.includes(cellIdx);
                       const isWin = isFront && activeWinningCells.has(cellIdx);
                       const tilt = STAMP_TILTS[cellIdx] ?? 0;
 
                       return (
-                        <motion.button
+                        <button
                           key={cell}
                           type="button"
                           disabled={!isFront}
-                          whileTap={isFront ? { scale: 0.93 } : undefined}
                           onClick={() => toggleCell(card.id, cellIdx)}
-                          className={`relative rounded-xl border border-white/15 bg-black/30 backdrop-blur-sm p-2.5 flex items-center justify-center text-center text-white transition-colors ${
-                            isFront ? "hover:bg-black/45" : ""
+                          className={`relative rounded-[10px] border border-white/15 bg-black/30 p-2 flex items-center justify-center text-center text-white transition-[background-color,transform] duration-150 ${
+                            isFront ? "hover:bg-black/45 active:scale-[0.97]" : ""
                           } ${isWin ? card.winRingClass : ""}`}
                         >
                           <span
-                            className={`text-xs sm:text-sm font-medium leading-snug select-none transition-opacity ${
+                            className={`text-xs sm:text-sm font-medium leading-snug select-none transition-opacity duration-150 ${
                               isMarked ? "opacity-35" : "opacity-95"
-                            } ${cellIdx === 4 ? "font-mono tracking-widest uppercase text-xs" : ""}`}
+                            } ${cellIdx === 4 ? "font-mono text-xs" : ""}`}
                           >
                             {cell}
                           </span>
 
                           {isMarked && (
                             <motion.span
-                              initial={{ scale: 0.25, rotate: tilt - 20, opacity: 0 }}
+                              initial={{ scale: 0.7, rotate: tilt - 10, opacity: 0 }}
                               animate={{ scale: 1, rotate: tilt, opacity: 1 }}
-                              transition={{ type: "spring", stiffness: 460, damping: 20 }}
-                              className={`absolute inset-0 m-auto h-11 w-11 sm:h-12 sm:w-12 rounded-xl flex items-center justify-center shadow-lg ${card.stampClass}`}
+                              transition={{ duration: 0.2, ease: EASE_OUT }}
+                              className={`absolute inset-0 m-auto h-11 w-11 sm:h-12 sm:w-12 rounded-lg flex items-center justify-center shadow-md ${card.stampClass}`}
                             >
-                              <Check className="h-5 w-5 sm:h-6 sm:w-6 stroke-[3]" />
+                              <Check className="h-5 w-5 sm:h-6 sm:w-6 stroke-[2.5]" />
                             </motion.span>
                           )}
-                        </motion.button>
+                        </button>
                       );
                     })}
                   </div>
 
                   {/* Card Footer */}
-                  <div className="text-xs text-white/75 flex items-center justify-between">
+                  <div className="text-xs text-white/80 flex items-center justify-between">
                     <span>
                       {!isFront
                         ? "Click to pull to front"
                         : activeWinningCells.size > 0
-                          ? "Bingo! Line complete."
+                          ? "Bingo — line complete"
                           : "Tap any square to stamp it"}
                     </span>
                     <button
@@ -376,9 +344,9 @@ export default function HomeDeck({ onCreateBingo, latestBingos }: HomeDeckProps)
                         e.stopPropagation();
                         cycleCard(1);
                       }}
-                      className="inline-flex items-center gap-1.5 text-white/85 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1.5 text-white/85 hover:text-white transition-colors duration-150"
                     >
-                      <Shuffle className="h-3.5 w-3.5" />
+                      <Shuffle className="h-3.5 w-3.5 stroke-[1.5]" />
                       <span>Swap card</span>
                     </button>
                   </div>
@@ -389,53 +357,28 @@ export default function HomeDeck({ onCreateBingo, latestBingos }: HomeDeckProps)
         </div>
       </section>
 
-      {/* Playful Tactile Feature Cards */}
-      <section className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5">
-        {PLAYFUL_HIGHLIGHTS.map((item) => (
-          <motion.div
-            key={item.title}
-            whileHover={{ y: -4, rotate: item.tilt }}
-            transition={{ type: "spring", stiffness: 380, damping: 24 }}
-            className="rounded-2xl border border-border/80 bg-card/70 backdrop-blur-md p-6 shadow-sm"
-          >
-            <div className={`h-1.5 w-12 rounded-sm bg-gradient-to-r ${item.accentBar} mb-4`} />
-            <h2 className="text-lg font-semibold tracking-tight text-foreground">{item.title}</h2>
-            <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{item.body}</p>
-          </motion.div>
-        ))}
-      </section>
-
       {/* Recent Boards */}
-      <section id="recent-boards" className="mt-20">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">Recent boards</h2>
-            <p className="text-sm text-muted-foreground mt-1">Fresh cards people have published.</p>
-          </div>
+      <section id="recent-boards" className="mt-14">
+        <div className="mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-foreground">Recent boards</h2>
         </div>
 
         <LatestBingosGrid data={latestBingos} />
 
-        {/* Playful Bottom Callout */}
-        <div className="mt-16 rounded-2xl border border-border/80 bg-card/70 backdrop-blur-md p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-          <div>
-            <h3 className="text-xl font-bold tracking-tight text-foreground">Got a funny idea for a board?</h3>
-            <p className="text-sm text-muted-foreground mt-1">
-              Open the editor and throw one together in a couple minutes.
-            </p>
-          </div>
+        {/* Lean Bottom Callout */}
+        <div className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p className="text-lg font-medium tracking-[-0.01em] text-foreground">
+            Got an idea for a board?
+          </p>
 
-          <motion.button
+          <button
             type="button"
             onClick={onCreateBingo}
-            whileHover={{ y: -2 }}
-            whileTap={{ y: 2 }}
-            transition={{ type: "spring", stiffness: 500, damping: 24 }}
-            className="group inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-pink-500 via-rose-500 to-orange-400 shadow-[0_4px_0_0_rgba(190,24,93,0.75)] hover:shadow-[0_5px_0_0_rgba(190,24,93,0.75)] active:shadow-[0_1px_0_0_rgba(190,24,93,0.75)] transition-shadow shrink-0"
+            className="group inline-flex items-center justify-center gap-2 h-11 px-5 rounded-[10px] font-medium text-sm text-white bg-gradient-to-r from-pink-500 via-rose-500 to-orange-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[filter,transform] duration-150 shrink-0"
           >
             <span>Make a card</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </motion.button>
+            <ArrowRight className="h-4 w-4 stroke-[1.5] transition-transform duration-150 group-hover:translate-x-0.5" />
+          </button>
         </div>
       </section>
     </div>

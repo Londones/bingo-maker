@@ -27,7 +27,7 @@ const NavBar = () => {
     };
 
     return (
-      <span className="relative inline-block ml-1 animate-bounce">
+      <span className="relative inline-block ml-1">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -47,7 +47,7 @@ const NavBar = () => {
   return (
     <div className="w-full flex justify-between items-center pt-4">
       <div className="hidden md:flex items-center">
-        <Link href={"/"} className="font-extrabold z-[60]">
+        <Link href={"/"} className="text-base font-semibold tracking-tight z-[60] inline-flex items-center">
           Starfire
           <StarIcon />
         </Link>
